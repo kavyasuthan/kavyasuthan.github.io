@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kavya Suthan · Data Quality Engineer</title>
+<meta name="description" content="Kavya Suthan, Data Quality Engineer in Sheffield, UK. SQL, Python, PySpark, Azure Databricks and Azure Data Factory. Data migration testing, layer by layer.">
+<meta property="og:title" content="Kavya Suthan · Data Quality Engineer">
+<meta property="og:description" content="I don't just test data. I understand how data flows, how it can fail, how to protect its quality, and how to turn it into business insight.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b0d10%22/%3E%3Cpath d=%22M6 22h20M9 16h14M12 10h8%22 stroke=%22%233fd0ff%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600;10..72,800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --void:#0b0d10;--panel:#14171b;--raised:#1c2026;--line:#2c323a;--ink:#ece8df;--muted:#a39f95;
+  --data:#3fd0ff;--pick:#f2c200;--gold:#d9a441;--bronze:#c27a45;--silver:#b9c3cd;--pass:#6cf0a0;--warn:#ffb020;
+  --disp:'Big Shoulders','Arial Narrow',sans-serif;--sans:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(20px,env(safe-area-inset-left,0px));--wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--void);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--data)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:.02em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,72px);text-transform:uppercase}
+h3{font-size:30px;text-transform:uppercase}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(20,23,27,.75);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--data);background:rgba(63,208,255,.08)}
+.btn.primary{background:var(--data);color:#05141b;border-color:var(--data);font-weight:600}
+.btn.primary:hover{background:#7fe2ff}
+.btn svg{width:16px;height:16px}
+
+/* header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(11,13,16,.88);backdrop-filter:blur(10px);border-color:var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.mark{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:10px;height:10px;border-radius:2px;background:var(--data);box-shadow:0 0 12px var(--data)}
+nav.links{display:flex;gap:4px}
+nav.links a{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:6px}
+nav.links a:hover{color:var(--ink)}
+@media (max-width:760px){nav.links a:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,13,16,.9) 0%,rgba(11,13,16,.6) 60%,rgba(11,13,16,.15) 100%),linear-gradient(0deg,var(--void) 0%,rgba(11,13,16,0) 40%)}
+.hero{align-items:center}
+.hero .wrap{width:100%;padding-block:110px 72px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero .stack,.hero .ctas{justify-content:center}
+.hero h1{font-size:clamp(64px,12vw,168px);text-transform:uppercase;letter-spacing:.03em;line-height:.88}
+.hero h1 span{color:var(--data);display:block;font-size:.42em;letter-spacing:.08em;margin-top:.35em}
+.hero blockquote{margin:28px auto 0;max-width:44ch;text-wrap:balance;font-size:clamp(19px,2.2vw,25px);line-height:1.45;font-weight:500;color:var(--ink)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:rgba(11,13,16,.6)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .where{margin-top:24px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero .where a{color:var(--ink);text-decoration:underline dotted;text-underline-offset:4px}.hero .where a:hover{color:var(--data)}
+.facts li:target{box-shadow:inset 3px 0 0 var(--data);background:rgba(63,208,255,.08);transition:background .6s}
+.hero .where b{color:var(--pass);font-weight:500}
+
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 20px 26px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--disp);font-weight:800;font-size:46px;line-height:1;color:var(--ink)}
+.stat b em{font-style:normal;color:var(--data)}
+.stat span{display:block;margin-top:8px;font-size:15px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+section.block{padding-block:110px}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px;max-width:760px}
+.head p{color:var(--muted);font-size:19px}
+
+/* data quest */
+.dqcard{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,44px);background:radial-gradient(ellipse at 100% 0%,rgba(63,208,255,.12),transparent 55%),var(--panel)}
+.dq-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.dq-main h3{font-size:clamp(44px,6vw,72px)}
+.dq-main .lead{font-size:clamp(19px,2vw,22px);color:var(--ink);line-height:1.45}
+.dq-main p{color:#d4d0c6}
+.player{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(63,208,255,.25)}
+.player video{width:100%;aspect-ratio:16/9;background:#000}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag.wip{display:inline-flex;align-items:center;gap:7px}.tag.wip i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tag{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid currentColor}
+.dq-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dq-side h3{font-size:44px}
+.dq-side h3 em{font-style:normal;color:var(--data)}
+.dq-side p{color:#d4d0c6}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.layers span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--raised);border-left:3px solid var(--c,var(--data))}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.nums div{background:var(--panel);padding:14px 16px}
+.nums b{font-family:var(--mono);font-size:22px;font-weight:600;display:block}
+.nums span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.note{font-size:14px;color:var(--muted)}
+.shows{grid-column:1/-1;margin-top:8px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.show{border-top:2px solid var(--c);padding-top:16px}
+.show h4{margin:0 0 6px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.show p{font-size:15px;color:#cfcbc1;line-height:1.55}
+@media (max-width:960px){.dqcard{grid-template-columns:1fr}.shows{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.shows{grid-template-columns:1fr}}
+
+/* series cards */
+.series{display:grid;grid-template-columns:1fr;gap:24px;margin-top:72px}
+.series .card{display:grid;grid-template-columns:1.25fr 1fr}
+.series .card .media{aspect-ratio:auto;min-height:320px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .media{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;overflow:hidden}
+.card .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .body p{color:#cfcbc1;font-size:16px}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+@media (max-width:860px){.series .card{grid-template-columns:1fr}.series .card .media{aspect-ratio:16/9;min-height:0}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.about .lead{font-size:clamp(20px,2.2vw,24px);line-height:1.5;color:var(--ink)}
+.about .lead+p{margin-top:20px;color:#cfcbc1}
+.facts{align-self:start;list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.facts li{padding:16px 20px;display:flex;flex-direction:column;gap:2px}
+.facts li+li{border-top:1px solid var(--line)}
+.facts span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:36px}}
+
+/* experience */
+.role{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:32px}
+.role-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.role-top h3{font-size:34px}
+.role-top .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.role-sub{margin-top:8px;color:var(--data);font-family:var(--mono);font-size:14px}
+.role-ctx{margin-top:14px;color:#cfcbc1;max-width:70ch}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:32px}
+.groups h4{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.groups ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.groups li{position:relative;padding-left:20px;font-size:16px;line-height:1.5;color:#dcd8ce}
+.groups li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--data)}
+.groups li b{color:var(--ink);font-weight:600}
+@media (max-width:760px){.groups{grid-template-columns:1fr}.role{padding:24px 20px}}
+
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.proj{border:1px solid var(--line);border-radius:12px;padding:28px;background:linear-gradient(180deg,var(--panel),var(--void))}
+.proj .when{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.proj h3{margin-top:10px;font-size:28px}
+.proj p{margin-top:12px;color:#cfcbc1;font-size:16px}
+.proj .result{margin-top:16px;font-family:var(--mono);font-size:14px;color:var(--pass)}
+@media (max-width:760px){.projects{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.skill{background:var(--panel);padding:24px}
+.skill h4{margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--data)}
+.skill p{font-size:15px;color:#dcd8ce;line-height:1.6}
+@media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.skills{grid-template-columns:1fr}}
+
+.creds{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:24px}
+.cert{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cert:first-of-type{border-top:1px solid var(--line)}
+.cert b{font-weight:600}
+.cert span{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.edu{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--panel)}
+.edu p+p{margin-top:6px;color:var(--muted);font-size:15px}
+.sub-h{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+@media (max-width:760px){.creds{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:radial-gradient(ellipse at 80% 0%,rgba(63,208,255,.12),transparent 60%),var(--panel);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(48px,8vw,104px)}
+.contact .intro{margin-top:18px;max-width:52ch;color:#cfcbc1;font-size:19px}
+.clist{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+.citem{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:rgba(11,13,16,.6);text-decoration:none;min-width:0;transition:border-color .2s}
+a.citem:hover{border-color:var(--data)}
+.citem span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.citem b{font-weight:500;font-size:18px;overflow-wrap:anywhere}
+.citem.copy{cursor:pointer;font:inherit;color:inherit;text-align:left}
+.citem.copy:hover{border-color:var(--data)}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#home"><i></i>KAVYA SUTHAN</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Kavya Suthan<span>Data Quality Engineer</span></h1>
+    <blockquote>I don’t just test data. I understand how data flows, how it can fail, how to protect its quality, and how to turn it into business insight.</blockquote>
+    <div class="stack"><span>SQL</span><span>Python</span><span>PySpark</span><span>Azure Databricks</span><span>Azure Data Factory</span><span>ADLS</span><span>Delta Lake</span></div>
+    <div class="ctas">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <p class="where"><a href="#visa">Right to work in the UK</a> · <b>open to work</b> · <a href="#location">Open to relocation</a></p>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>3 <em>yrs</em></b><span>on an enterprise retail Azure data platform at Infosys</span></div>
+    <div class="stat"><b>60<em>%</em></b><span>less manual validation, from my PySpark data quality framework</span></div>
+    <div class="stat"><b>~65<em>%</em></b><span>faster test case preparation with AI in test planning</span></div>
+    <div class="stat"><b>Databricks</b><span>Certified Data Engineer Associate</span></div>
+  </div>
+</div>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kick">Work</p>
+      <h2>Selected work</h2>
+      <p>Two interactive pieces I built with AI tools to show what I do, visually.</p>
+    </div>
+
+    <article class="dqcard reveal">
+      <div class="dq-main">
+        <span class="tag" style="color:var(--data)">Cinematic · 3D · interactive</span>
+        <h3>Data Quest</h3>
+        <p class="lead">A cinematic view of my work: what a data quality engineer does on an enterprise data migration, shown layer by layer.</p>
+        <p>It follows order files from three regions as Azure Data Factory lands them in the data lake and they move through each layer to production and reporting. At every layer it shows the checks I run to prove nothing was lost, changed or let through by mistake.</p>
+        <div class="layers">
+          <span style="--c:var(--data)">Landing</span><span style="--c:var(--muted)">Raw</span><span style="--c:var(--bronze)">Cleansed</span><span style="--c:var(--silver)">Silver</span><span style="--c:var(--data)">Staging</span><span style="--c:var(--gold)">Curated</span><span style="--c:var(--pass)">Production</span><span style="--c:var(--gold)">Reporting</span>
+        </div>
+        <div class="ctas" style="margin-top:6px"><a class="btn primary" href="data-quest/"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Play the interactive version</a></div>
+      </div>
+      <div class="dq-side">
+        <div class="nums">
+          <div><b>50,000</b><span>rows from 57 files</span></div>
+          <div><b style="color:var(--warn)">298</b><span>bad records flagged, none deleted</span></div>
+          <div><b>49,688</b><span>reconciled from Silver to Curated</span></div>
+          <div><b style="color:var(--pass)">21 / 21</b><span>automated validation checks passed</span></div>
+        </div>
+        <p class="note">The data is synthetic: I generated it to mirror the migration I tested, and every number on screen is checked by an independent validation suite. No real company or customer data is used.</p>
+      </div>
+      <div class="shows">
+      <div class="show" style="--c:var(--bronze)"><h4>Cleansed</h4><p>Columns take their real types. NULLs and repeats inside a load are flagged <span class="mono">bad_record_flag = Y</span>; only N rows move on.</p></div>
+      <div class="show" style="--c:var(--silver)"><h4>Silver</h4><p>Partition-wise historical and incremental loads. A later partition with the same key updates the non-key fields, and the first partition is kept.</p></div>
+      <div class="show" style="--c:var(--gold)"><h4>Curated and sign-off</h4><p>Reconciliation at every layer, one order traced from Raw to Curated, test cases in ALM, defects through ALM and Jira to sign-off.</p></div>
+    </div>
+    </article>
+
+
+    <div class="series">
+      <article class="card reveal">
+        <div class="media" id="pqMedia" style="background-image:url(media/pick-quest-preview.jpg)"></div>
+        <div class="body">
+          <div class="tags"><span class="tag" style="color:var(--pick)">Simulation · Three.js</span><span class="tag wip" style="color:var(--warn)"><i></i>Coding in progress</span></div>
+          <h3>Pick Quest</h3>
+          <p>A warehouse picking simulator, built from my own sketches of a fulfilment centre floor: three zones, one-way aisles, racking levels, pickers on missions, and a horn at every aisle exit. Built with Three.js and AI tools, running live in the browser.</p>
+          <p class="note">Next: coding the order-picking logic, so pickers work through real orders.</p>
+          <div class="row">
+            <a class="btn" href="https://kavyasuthan.github.io/pick-quest/">Play Pick Quest</a>
+            <a class="btn" href="https://github.com/kavyasuthan/pick-quest" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top:40px">
+  <div class="wrap about">
+    <div class="reveal">
+      <p class="kick" style="margin-bottom:14px">About</p>
+      <h2 style="margin-bottom:28px">Data you can trust</h2>
+      <p class="lead">I’m a data professional with three years on a large retail enterprise Azure data platform, working across data engineering, data quality and data testing.</p>
+      <p>I’ve worked hands-on with SQL, Python, PySpark, Azure Databricks and Azure Data Factory, from supporting ETL/ELT pipeline development to validating data across every layer of a medallion lakehouse. I validated data migrated from SAP and on-premise legacy systems into the new Azure platform and supported go-live and cutover. I built a PySpark data quality automation framework that cut manual validation effort by 60%, and brought AI into test planning to cut test case preparation time by about 65%.</p>
+    </div>
+    <ul class="facts reveal">
+      <li id="location"><span>Based in</span>Sheffield, UK</li>
+      <li id="visa"><span>Right to work</span>India Young Professionals Scheme visa, valid to 2028 · no sponsorship needed</li>
+      <li><span>Status</span>Open to work</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="experience" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal"><p class="kick">Experience</p><h2>Where I’ve worked</h2></div>
+    <article class="role reveal">
+      <div class="role-top"><h3>Software Quality Engineer (Data Quality)</h3><span class="when">Jan 2023 – Jan 2026</span></div>
+      <p class="role-sub">Infosys Limited · India</p>
+      <p class="role-ctx">Enterprise Azure data platform for a retail client, covering ingestion, transformation and reporting layers, including the migration of legacy data and workflows to the cloud.</p>
+      <div class="groups">
+        <div><h4>Data migration and pipelines</h4><ul>
+          <li>Supported ETL/ELT pipelines in Azure Data Factory and Azure Databricks processing <b>millions of records per load</b>, with historical and incremental loads, partitioning and CDC logic.</li>
+          <li>Validated data migrated from <b>SAP (ERP) and on-premise legacy systems</b> into Azure, against source-to-target mappings and business rules.</li>
+          <li>Validated JSON, CSV, text and image sources against target tables, and supported go-live and cutover.</li>
+        </ul></div>
+        <div><h4>Data quality and automation</h4><ul>
+          <li>Built a <b>Python/PySpark data quality framework</b> in Databricks that turned manual SQL checks into reusable, parameterised tests, cutting manual validation effort by <b>60%</b>.</li>
+          <li>Profiled critical datasets for completeness, accuracy, consistency and integrity, and resolved nulls, duplicates and reconciliation mismatches.</li>
+          <li>Reconciled KPIs in Power BI and MicroStrategy dashboards against curated datasets.</li>
+        </ul></div>
+        <div><h4>Testing and QA</h4><ul>
+          <li>Tested pipelines and transformation logic across the <b>Raw, Cleansed, Silver and Curated</b> layers of Azure Data Lake.</li>
+          <li>Wrote test plans and cases from business requirements and ran them to sign-off; functional, integration and regression testing.</li>
+          <li>Logged and tracked defects in HP ALM and Jira to resolution; wrote Selenium (Java) automation scripts.</li>
+        </ul></div>
+        <div><h4>Governance and stakeholders</h4><ul>
+          <li>Documented data lineage, data flows, transformation logic and a business glossary for governance, auditability and GDPR.</li>
+          <li>Defined data quality standards and validation rules with BI developers and business stakeholders, which the teams adopted.</li>
+          <li>Presented data quality findings and risks to Data Owners; worked in Agile Scrum with Jira and Azure DevOps.</li>
+        </ul></div>
+      </div>
+    </article>
+    <p class="sub-h reveal" style="margin-top:48px">Projects</p>
+    <div class="projects" style="margin-top:0">
+      <article class="proj reveal">
+        <p class="when">Personal project · Azure Databricks · 2026 – present</p>
+        <h3>Grocery Spend Analysis Pipeline</h3>
+        <p>An end-to-end Databricks pipeline for supermarket receipts. A Google Gemini step turns receipt images into structured JSON with arithmetic validation, automatic retry and low-confidence flagging. Medallion architecture in Unity Catalog with batch tracking, schema enforcement and a bad-records table, plus automated Bronze-to-Silver tests logged per batch.</p>
+        <p class="result">15 receipts processed · 0 failures · every inconsistent bill flagged</p>
+      </article>
+      <article class="proj reveal">
+        <p class="when">Infosys · test planning</p>
+        <h3>AI Integration in Testing</h3>
+        <p>Brought the company AI platform into the testing process at the planning stage, generating project-specific test cases and SQL queries for the team to review and run.</p>
+        <p class="result">Test case preparation time cut by about 65%</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal"><p class="kick">Skills</p><h2>Toolkit</h2></div>
+    <div class="skills reveal">
+      <div class="skill"><h4>Data engineering</h4><p>SQL, Python, PySpark, Apache Spark, Spark SQL, ETL/ELT, data modelling, medallion architecture, CDC, historical and incremental loads, partitioning</p></div>
+      <div class="skill"><h4>Azure and Databricks</h4><p>Azure Data Factory, Azure Databricks, ADLS, Azure SQL, Delta Lake, Unity Catalog</p></div>
+      <div class="skill"><h4>Data quality</h4><p>Profiling, validation, source-to-target reconciliation, null, duplicate and referential integrity checks, DQ rules and metrics, root cause analysis</p></div>
+      <div class="skill"><h4>Testing</h4><p>ETL and pipeline testing, data migration validation, functional, integration and regression testing, BI/KPI report validation, defect lifecycle</p></div>
+      <div class="skill"><h4>Automation and AI</h4><p>Python and PySpark DQ automation, parameterised data tests, Selenium (Java), AI for test case and SQL generation, Gemini, Claude, Cursor</p></div>
+      <div class="skill"><h4>Tools and BI</h4><p>SQL Server, SSIS, Hive, Hadoop, DuckDB, Power BI, MicroStrategy, Excel, Git (GitLab), Azure DevOps, Jira, HP ALM, Agile/Scrum</p></div>
+    </div>
+    <div class="creds">
+      <div class="reveal">
+        <p class="sub-h">Certifications</p>
+        <div class="cert"><b>Databricks Certified Data Engineer Associate</b><span>Dec 2025</span></div>
+        <div class="cert"><b>Atlassian Certified Jira Essentials</b><span>Jan 2026</span></div>
+        <div class="cert"><b>Google Certified Generative AI Leader</b><span>Aug 2025</span></div>
+      </div>
+      <div class="edu reveal">
+        <p class="sub-h">Education</p>
+        <p><b>B.Tech in Computer Science and Engineering</b></p>
+        <p>Mahaguru Institute of Technology, <a href="https://ktu.edu.in/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">APJ Abdul Kalam Technological University</a>, India · 2018 – 2022</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <p class="kick reveal">Contact</p>
+    <h2 class="reveal" style="margin-top:14px">Let’s talk data</h2>
+    <p class="intro reveal">I’m looking for data quality, data testing and data engineering roles in the UK, and open to relocation.</p>
+    <div class="clist reveal">
+      <button class="citem copy" type="button" data-copy="kavyaksuthan@gmail.com"><span>Email · <em class="st" style="font-style:normal">copy</em></span><b>kavyaksuthan@gmail.com</b></button>
+      <a class="citem" href="https://www.linkedin.com/in/kavya-suthan" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/kavya-suthan</b></a>
+      <a class="citem" href="https://github.com/kavyasuthan" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/kavyasuthan</b></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kavya Suthan · Sheffield, UK</span><span>Built with AI tools</span></div></footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function onScroll(){top.classList.toggle('solid',scrollY>40);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  // hero: records flowing through validation layers; a few get flagged and stop
+  var cv=document.getElementById('flow'),cx=cv.getContext('2d'),W=0,H=0,dpr=1,ps=[],layers=[],run=true,raf=0;
+  var LC=['#3fd0ff','#a39f95','#c27a45','#b9c3cd','#3fd0ff','#d9a441'];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    layers=LC.map(function(c,i){return {x:W*(.3+i*.13),c:c};});
+    var n=Math.round(Math.min(160,W*H/9000));ps=[];for(var i=0;i<n;i++)ps.push(spawn(true));}
+  function spawn(any){return {x:any?Math.random()*W:-10-Math.random()*W*.3,y:Math.round(Math.random()*H/14)*14+7,v:.35+Math.random()*.9,len:6+Math.random()*22,bad:false,a:1};}
+  function draw(){cx.clearRect(0,0,W,H);
+    cx.strokeStyle='rgba(44,50,58,.35)';cx.lineWidth=1;cx.beginPath();for(var y=7;y<H;y+=28){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5);}cx.stroke();
+    layers.forEach(function(l){var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,l.c);g.addColorStop(1,'rgba(0,0,0,0)');cx.globalAlpha=.5;cx.fillStyle=g;cx.fillRect(l.x,0,1.5,H);cx.globalAlpha=1;});
+    ps.forEach(function(p,i){
+      if(!p.bad){var px=p.x;p.x+=p.v;layers.forEach(function(l){if(px<l.x&&p.x>=l.x&&Math.random()<.035){p.bad=true;p.x=l.x-2;}});}
+      else p.a-=.006;
+      if(p.x-p.len>W||p.a<=0){ps[i]=spawn(false);return;}
+      cx.globalAlpha=Math.max(0,p.a)*(p.bad?.9:.55);cx.fillStyle=p.bad?'#ffb020':'#3fd0ff';cx.fillRect(p.x-p.len,p.y-1,p.len,2);
+      if(p.bad){cx.fillRect(p.x-1,p.y-4,3,8);}
+    });cx.globalAlpha=1;
+    if(run)raf=requestAnimationFrame(draw);}
+  size();addEventListener('resize',size);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){run=false;draw();}
+  else new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;raf=requestAnimationFrame(draw);}else if(!e.isIntersecting){run=false;cancelAnimationFrame(raf);}});}).observe(cv),raf=requestAnimationFrame(draw);
+
+  // Pick Quest live preview (same site), sleeps when off screen
+  var pq=document.getElementById('pqMedia'),frame=null;
+  if(location.hostname==='kavyasuthan.github.io'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){
+        if(!frame){frame=document.createElement('iframe');frame.title='Pick Quest live preview';frame.loading='lazy';frame.setAttribute('tabindex','-1');frame.src='pick-quest/?embed#background';pq.appendChild(frame);}
+        else frame.contentWindow&&frame.contentWindow.postMessage('pickquest:wake','*');
+      } else if(frame&&frame.contentWindow) frame.contentWindow.postMessage('pickquest:sleep','*');
+    });},{threshold:.15}).observe(pq);
+  }
+
+  // copy email
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var st=b.querySelector('.st'),v=b.getAttribute('data-copy');
+    function done(t){st.textContent=t;setTimeout(function(){st.textContent='copy';},1800);}
+    if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){done('copied');},function(){location.href='mailto:'+v;});
+    else location.href='mailto:'+v;
+  });});
+})();
+</script>
+</body>
+</html>
